@@ -161,8 +161,8 @@ class m2fit_viewer():
                 ax = pl.subplot(inner_grid[:-1,:])
             else:
               if (paramfit.receiver == 'Toltec' or paramfit.receiver == 'Msip1mmX') and pixel_index == 0 or (paramfit.receiver != 'Toltec' and paramfit.receiver != 'Msip1mmX'):
-                ax = pl.subplot(nrows, ncols, pixel_index+1)#outer_grid[pixel_index])
-            
+                if pixel_index < nrows*ncols:
+                    ax = pl.subplot(nrows, ncols, pixel_index+1)#outer_grid[pixel_index])
             if paramfit.m2pos >= 0:
                 if status < 0:
                   if status == -2:
